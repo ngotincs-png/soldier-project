@@ -1,15 +1,157 @@
-body{
-
-    font-family:Arial;
-
-    text-align:center;
-
+:root {
+    --bg-1: #07111f;
+    --bg-2: #101c3f;
+    --panel: rgba(8, 16, 36, 0.78);
+    --panel-border: rgba(164, 182, 255, 0.16);
+    --text: #f8fbff;
+    --muted: #9fb2d8;
+    --accent: #7c5cff;
+    --accent-2: #22d3ee;
+    --canvas-glow: rgba(34, 211, 238, 0.25);
 }
 
-canvas{
+* {
+    box-sizing: border-box;
+}
 
-    border:1px solid black;
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top left, rgba(124, 92, 255, 0.35), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(34, 211, 238, 0.28), transparent 30%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+}
 
-    margin-top:20px;
+.app-shell {
+    width: min(980px, 100%);
+    display: grid;
+    gap: 22px;
+}
 
+.hero-card,
+.canvas-card {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 24px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.48);
+}
+
+.hero-card {
+    padding: 24px;
+}
+
+.hero-copy {
+    margin-bottom: 20px;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent-2);
+    font-size: 0.72rem;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    line-height: 1.1;
+}
+
+.subtitle {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+.control-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: end;
+}
+
+.input-wrap {
+    flex: 1 1 320px;
+    display: grid;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+input {
+    width: 100%;
+    border: 1px solid rgba(124, 92, 255, 0.5);
+    border-radius: 14px;
+    padding: 14px 16px;
+    background: rgba(5, 11, 25, 0.85);
+    color: var(--text);
+    outline: none;
+    font-size: 1rem;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+input:focus {
+    border-color: var(--accent-2);
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.15);
+}
+
+button {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 22px;
+    cursor: pointer;
+    color: white;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), #b04dff 52%, var(--accent-2));
+    box-shadow: 0 12px 26px rgba(108, 79, 255, 0.34);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow: 0 16px 34px rgba(111, 95, 255, 0.44);
+}
+
+.canvas-card {
+    padding: 18px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    border: 1px solid rgba(164, 182, 255, 0.2);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+        0 0 30px var(--canvas-glow);
+    background: linear-gradient(180deg, rgba(7, 17, 31, 0.98), rgba(5, 9, 20, 0.96));
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 16px;
+    }
+
+    .hero-card,
+    .canvas-card {
+        border-radius: 18px;
+    }
+
+    .control-row {
+        align-items: stretch;
+    }
+
+    button {
+        width: 100%;
+    }
 }

@@ -3,26 +3,36 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Graph</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Studio</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <main class="app-shell">
+        <section class="hero-card">
+            <div class="hero-copy">
+                <p class="eyebrow">Interactive visualizer</p>
+                <h1>Function Graph Studio</h1>
+                <p class="subtitle">Sketch elegant math curves with a refined, high-contrast interface.</p>
+            </div>
 
-    <h2>Vẽ đồ thị hàm số</h2>
+            <div class="control-row">
+                <label class="input-wrap" for="func">
+                    <span>Expression</span>
+                    <input id="func" value="x*x" spellcheck="false" aria-label="Function expression">
+                </label>
 
-    <input id="func" value="x*x">
+                <button id="drawButton" type="button">Plot Curve</button>
+            </div>
+        </section>
 
-    <button onclick="draw()">
-        Vẽ
-    </button>
-
-    <canvas id="canvas" width="800" height="600">
-    </canvas>
+        <section class="canvas-card">
+            <canvas id="canvas" width="800" height="600" aria-label="Graph canvas"></canvas>
+        </section>
+    </main>
 
     <script src="script.js"></script>
-
 </body>
 
 </html>
