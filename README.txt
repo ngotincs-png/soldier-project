@@ -1,1 +1,1 @@
-this is all the project when i'm doing military service 2026
+These projects were built for educational purposes.
